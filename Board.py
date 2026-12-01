@@ -7,10 +7,6 @@ class CellState(Enum):
     P1 = 1
     P2 = 2
 
-class Cell:
-    def __init__(self, state, color):
-        self.state = state
-        self.color = color
 
 
 class Board:
