@@ -1,7 +1,9 @@
 import pygame  # pyright: ignore[reportMissingImports]
-import Board 
+from Board import Board 
 from Colors import Colors
 
+board = Board(6, 10)
+board.printBoard()
 pygame.init()
 screen = pygame.display.set_mode((640, 640))
 running = True
