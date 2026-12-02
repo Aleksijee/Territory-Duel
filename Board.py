@@ -3,7 +3,12 @@ import random
 import pygame 
 from Cell import Cell
 
-class Board:
+class PlayerEnum(Enum):
+    NEUTRAL = 0
+    P1 = 1
+    P2 = 2
+
+class Board():
 
     def __init__(self, size, numberOfColors):
         if not 2 <= size <= 30:
@@ -24,10 +29,11 @@ class Board:
 
         for i in range(self.size):
             for j in range(self.size):
-                self.board[i][j] = Cell(0, random.randint(2, self.numberOfColors))
+                self.board[i][j] = Cell(PlayerEnum.NEUTRAL, random.randint(2, self.numberOfColors))
 
-        self.board[0][0].state = 1
-        self.board[self.size - 1][self.size - 1].state = 2
+        self.board[0][0].state = PlayerEnum.P1
+        self.board[self.size - 1][self.size - 1].state = PlayerEnum.P2
+        
 
         
 
@@ -41,7 +47,8 @@ class Board:
             print()
 
 
-    def legalMoves():
+    # def legalMoves():
+    #     #koristis binarnu matricu i proveris kada nadjes na 1 levo desno gore dole
 
 
     
