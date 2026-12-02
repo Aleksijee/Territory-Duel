@@ -1,5 +1,5 @@
 from Board import Board
-
+from Board import PlayerEnum
 
 class Game():
 
@@ -11,15 +11,16 @@ class Game():
 
         self.board = Board(size, numberOfColors)
 
-        #Trebam da znam dal postoji bot ili imamo dva plejra i treba se zna ko igra prvi
 
-        self.player1 = Player(size)
+        self.player1 = Player(size, colorNekako, PlayerEnum.P1)
         if(playerType == 'player'):
-            self.player2 = Player(size)
+            self.player2 = Player(size, colorNekako, PlayerEnum.P2)
         elsif (playerType == 'bot'):
-            self.player2 = Bot()
+            self.player2 = Bot(size, colorNekako, colorNekako, PlayerEnum.P2)
         else
-            self.player2 = Player(size) #ovo je slucaj ako se ne posalje string 'player' ili 'bot' pa default je player
+            self.player2 = Player(size, colorNekako, PlayerEnum.P1) #ovo je slucaj ako se ne posalje string 'player' ili 'bot' pa default je player
+
+
         if(startingPlayer == 1):
             self.playerList = [player1, player2]
         else
@@ -30,9 +31,12 @@ class Game():
     def startGame():
     #napravi se interfejs ili roditeljska klasa za bot-a i player-a samim tim pozivamo insit naziv metode sa istim objektima
         while(true):
+
+            self.board.legalMoves(self.playerList[0])
             self.playerList[0].play()
+            
             self.playerList.reverse()
-                      
+
 
             
 
