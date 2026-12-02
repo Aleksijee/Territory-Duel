@@ -77,5 +77,8 @@ class Board():
             if(color in hashOfCells): 
                 hashOfCells[color].append([i,j])
             else:
-                hashOfCells[color] = [[i,j]]    
+                hashOfCells[color] = [[i,j]]
+
+                
+                    
                      
