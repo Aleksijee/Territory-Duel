@@ -1,6 +1,6 @@
-from Action_interface import Action_interface
+#from Action_interface import Action_interface
 
-class Player(Action_interface):
+class Player():
 
     def __init__(self, size, color, playerId):
         self.selectedColor = color

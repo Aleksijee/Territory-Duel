@@ -2,6 +2,7 @@ from enum import Enum
 import random
 import pygame 
 from Cell import Cell
+from Player import Player
 
 class PlayerEnum(Enum):
     NEUTRAL = 0
@@ -31,7 +32,7 @@ class Board():
 
         for i in range(self.size):
             for j in range(self.size):
-                self.board[i][j] = Cell(PlayerEnum.NEUTRAL, random.randint(2, self.numberOfColors))
+                self.board[i][j] = Cell(PlayerEnum.NEUTRAL, random.randint(1, self.numberOfColors))
 
         self.board[0][0].state = PlayerEnum.P1
         self.board[self.size - 1][self.size - 1].state = PlayerEnum.P2
@@ -45,7 +46,7 @@ class Board():
             print()
 
 
-    def legalMoves(player: Player):
+    def legalMoves(self, player: Player):
         hashOfCells = {}
         listOfColors = []
         for i in range(self.size):
@@ -57,19 +58,19 @@ class Board():
                     up = i+1
                     down = i-1
 
-                    if(left > 0):
-                        checkCell(i, left, player.id, hashOfCells, listOfColors)
+                    if(left >= 0):
+                        self.checkCell(i, left, player.id, hashOfCells, listOfColors)
                     if(right < self.size):
-                        checkCell(i, right, player.id, hashOfCells, listOfColors)
+                        self.checkCell(i, right, player.id, hashOfCells, listOfColors)
                     if(up < self.size):
-                        checkCell(up, j, player.id, hashOfCells, listOfColors)
-                    if(down > 0):
-                        checkCell(down, j, player.id, hashOfCells, listOfColors)
-        
+                        self.checkCell(up, j, player.id, hashOfCells, listOfColors)
+                    if(down >= 0):
+                        self.checkCell(down, j, player.id, hashOfCells, listOfColors)
+        return list(set(listOfColors))
 
 
 
-    def checkCell(i, j, playerId, hashOfCells, listOfColors):
+    def checkCell(self, i, j, playerId, hashOfCells, listOfColors):
 
         if(self.board[i][j].getState() != playerId):
             color = self.board[i][j].getColor()
@@ -79,6 +80,8 @@ class Board():
             else:
                 hashOfCells[color] = [[i,j]]
 
+    def allColors(self):
+        return list(range(1, self.numberOfColors + 1))
                 
                     
                      

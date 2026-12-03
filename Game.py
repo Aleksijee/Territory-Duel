@@ -15,7 +15,7 @@ class Game():
         self.player1 = Player(size, colorNekako, PlayerEnum.P1)
         if(playerType == 'player'):
             self.player2 = Player(size, colorNekako, PlayerEnum.P2)
-        elsif (playerType == 'bot'):
+        elif (playerType == 'bot'):
             self.player2 = Bot(size, colorNekako, colorNekako, PlayerEnum.P2)
         else
             self.player2 = Player(size, colorNekako, PlayerEnum.P1) #ovo je slucaj ako se ne posalje string 'player' ili 'bot' pa default je player
