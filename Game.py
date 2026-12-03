@@ -11,7 +11,6 @@ class Game():
 
         self.board = Board(size, numberOfColors)
 
-
         self.player1 = Player(size, colorNekako, PlayerEnum.P1)
         if(playerType == 'player'):
             self.player2 = Player(size, colorNekako, PlayerEnum.P2)
@@ -32,10 +31,23 @@ class Game():
     #napravi se interfejs ili roditeljska klasa za bot-a i player-a samim tim pozivamo insit naziv metode sa istim objektima
         while(true):
 
-            self.board.legalMoves(self.playerList[0])
+        allowedColorChoices, hashOfCells = self.board.legalMoves(self.playerList[0])
+
+            #play mora uradis ovo nisi
             self.playerList[0].play()
-            
             self.playerList.reverse()
+            
+            #player naredni nema vazeci potez vise zato je izgubio
+            if(len(listOfColors) == 0):
+                print(f"Player {self.playerList[1].id} has won!")
+                break
+
+            #player naredni nema vise zauzetih polja jer ga drugi player pojeo
+            if(self.playerList[0].numberOfOccupiedCells == 0):
+                print(f"Player {self.playerList[1].id} has won!")
+                break
+            
+
 
 
             
