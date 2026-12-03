@@ -10,7 +10,6 @@ class PlayerEnum(Enum):
     P2 = 2
 
 
-
 class Board():
 
     def __init__(self, size, numberOfColors):
@@ -33,12 +32,12 @@ class Board():
 
         for i in range(self.size):
             for j in range(self.size):
-                color = random.randInt(2, self.numberOfColors)
-                self.colorsForBoard.append(color)
-                self.board[i][j] = Cell(PlayerEnum.NEUTRAL, color)
+                color = random.randint(2, self.numberOfColors)
+                self.colorsForBoard.add(color)
+                self.board[i][j] = Cell(PlayerEnum.NEUTRAL.value, color)
 
-        self.board[0][0].state = PlayerEnum.P1
-        self.board[self.size - 1][self.size - 1].state = PlayerEnum.P2
+        self.board[0][0].state = PlayerEnum.P1.value
+        self.board[self.size - 1][self.size - 1].state = PlayerEnum.P2.value
 
 
     def printBoard(self):
@@ -50,7 +49,8 @@ class Board():
 
 
     def legalMoves(self, player: Player):
-        hashOfCells = {}
+
+        hashOfCells = {} #za sad ne treba
         listOfColors = []
         for i in range(self.size):
             for j in range(self.size):
@@ -69,8 +69,8 @@ class Board():
                         self.checkCell(up, j, player.id, hashOfCells, listOfColors)
                     if(down >= 0):
                         self.checkCell(down, j, player.id, hashOfCells, listOfColors)
-        return list(set(listOfColors))
-
+        
+        return listOfColors
 
 
     def checkCell(self, i, j, playerId, hashOfCells, listOfColors):
@@ -80,15 +80,12 @@ class Board():
             if(color in hashOfCells): 
                 hashOfCells[color].append([i,j])
             else:
+                listOfColors.append(color)
                 hashOfCells[color] = [[i,j]]
-
-    def allColors(self):
-        return list(range(1, self.numberOfColors + 1))
-                
-                    
-                     
 
 
     def changeCellColors(i, j, ):
         
         pass
+
+

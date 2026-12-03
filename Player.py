@@ -2,8 +2,9 @@
 
 class Player():
 
-    def __init__(self, size, color, playerId):
-        self.selectedColor = color
+    def __init__(self, size, playerId):
+
+        print(playerId)
         self.id = playerId
         self.numberOfOccupiedCells = 1
         # self.occupiedCells = []
@@ -23,13 +24,9 @@ class Player():
 
         
 
-    # def setOccupiedCells(listOfCoordinates):
-
-    #     for i in range(len(listOfCoordinates)):
-    #         self.occupiedCells[listOfCoordinates[i].i, listOfCoordinates[i].j] = 1
 
 
-    def play():
+    def play(self):
 
         #da se izabere
         #da promeno board i sta god

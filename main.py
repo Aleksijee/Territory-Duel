@@ -1,6 +1,8 @@
 import pygame
 import DrawMenu
 import DrawBoard
+from Game import Game
+
 
 pygame.init()
 
@@ -34,9 +36,6 @@ if playClicked:
     print("Number of colors:", DrawMenu.numberOfColors)
     print("Player type:", DrawMenu.playerType)
     print("Starting player:", DrawMenu.startingPlayer)
-    DrawBoard.runBoard(
-        DrawMenu.boardSize,
-        DrawMenu.numberOfColors,
-        DrawMenu.playerType,
-        DrawMenu.startingPlayer,
-    )
+    game = Game(DrawMenu.boardSize, DrawMenu.numberOfColors, DrawMenu.playerType, DrawMenu.startingPlayer)
+    game.startGame()
+  
