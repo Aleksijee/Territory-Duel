@@ -22,8 +22,9 @@ class Board():
 
         self.size =  size
         self.numberOfColors = numberOfColors
-
+        self.colorsForBoard = set()
         self.board = []
+
         for i in range(self.size):
             row = []
             for j in range(self.size):
@@ -32,7 +33,9 @@ class Board():
 
         for i in range(self.size):
             for j in range(self.size):
-                self.board[i][j] = Cell(PlayerEnum.NEUTRAL, random.randint(1, self.numberOfColors))
+                color = random.randInt(2, self.numberOfColors)
+                self.colorsForBoard.append(color)
+                self.board[i][j] = Cell(PlayerEnum.NEUTRAL, color)
 
         self.board[0][0].state = PlayerEnum.P1
         self.board[self.size - 1][self.size - 1].state = PlayerEnum.P2
@@ -74,7 +77,6 @@ class Board():
 
         if(self.board[i][j].getState() != playerId):
             color = self.board[i][j].getColor()
-            listOfColors.append(color)
             if(color in hashOfCells): 
                 hashOfCells[color].append([i,j])
             else:
@@ -85,3 +87,8 @@ class Board():
                 
                     
                      
+
+
+    def changeCellColors(i, j, ):
+        
+        pass

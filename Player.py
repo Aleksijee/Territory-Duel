@@ -5,6 +5,7 @@ class Player():
     def __init__(self, size, color, playerId):
         self.selectedColor = color
         self.id = playerId
+        self.numberOfOccupiedCells = 1
         # self.occupiedCells = []
         # self.binaryMatrixSize = size
 
@@ -30,11 +31,9 @@ class Player():
 
     def play():
 
-        #validne poteze
         #da se izabere
         #da promeno board i sta god
-        #i onda provera za pobedu ako ima
-        
+                
         pass
 
 
