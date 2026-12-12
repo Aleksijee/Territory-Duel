@@ -2,14 +2,14 @@
 
 class Player():
 
-    def __init__(self, size, playerId):
+    def __init__(self, size, playerId,cell):
 
         print(playerId)
         self.id = playerId
         self.numberOfOccupiedCells = 1
-        # self.occupiedCells = []
-        # self.binaryMatrixSize = size
-
+        self.occupiedCells = []
+        self.binaryMatrixSize = size
+        self.occupiedCells[0]=cell
         # for i in range(size):
         #     row = []
         #     for j in range(size):
@@ -17,23 +17,18 @@ class Player():
 
         #     self.occupiedCells.append(row)
 
-            
+
         # for i in range(size):
         #     for j in range(size):
         #         self.occupiedCells[i][j] = 0
 
-        
 
 
 
+    def checkIfColoringisFinished(self,)
     def play(self):
 
         #da se izabere
         #da promeno board i sta god
-                
+
         pass
-
-
-
-
-        
