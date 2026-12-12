@@ -1,5 +1,5 @@
 import pygame  # pyright: ignore[reportMissingImports]
-from Board import Board 
+from Board import Board
 from Colors import Colors, COLOR_MAP
 from Player import Player
 from Board import PlayerEnum
@@ -27,7 +27,7 @@ def drawCell(screen, cellSize, position, color, state):
     centerX = int(position[0] + cellSize / 2)
     centerY = int(position[1] + cellSize / 2)
 
-        
+
     if state == PlayerEnum.P1.value:
         pygame.draw.circle(screen, (255, 255, 255), (centerX, centerY), 5)
         pygame.draw.circle(screen, (0, 0, 0), (centerX, centerY), 4)
@@ -58,7 +58,7 @@ def drawListOfColors(screen, statingPosition, allLColors, legalColors):
             legalRects.append((colorRect, c))
 
     return legalRects
-            
+
 
 canvasSize = 640
 screenSizeX = 640
@@ -81,7 +81,7 @@ def runBoard(board, playerList):
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 for rect, c in legalRects:
                     if rect.collidepoint(event.pos):
-                        playerList[0].play()
+                        playerList[0].play(c)
                         playerList.reverse()
                         print(f'Igra player {playerList[0].id}')
                         print(c)
@@ -102,12 +102,11 @@ def runBoard(board, playerList):
         if(playerList[0].numberOfOccupiedCells == 0):
             print(f"Player {playerList[1].id} has won!")
             break
-            
-        
+
+
         legalRects = drawListOfColors(screen, (10, 660), board.colorsForBoard, allowedColorChoices)
         pygame.display.flip()
 
         pass
 
     pygame.quit()
-
