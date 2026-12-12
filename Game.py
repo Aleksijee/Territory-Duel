@@ -9,9 +9,9 @@ class Game():
 
         self.board = Board(size, numberOfColors)
 
-        self.player1 = Player(size, PlayerEnum.P1.value,self.board.board[0][0])
+        self.player1 = Player(size, PlayerEnum.P1.value,(0,0),self.board)
         if(playerType == 'human'):
-            self.player2 = Player(size, PlayerEnum.P2.value,self.board.board[size-1][size-1])
+            self.player2 = Player(size, PlayerEnum.P2.value,(size-1,size-1),self.board)
         elif (playerType == 'robot'):
             self.player2 = Bot(size, colorNekako, PlayerEnum.P2.value)
         else:
