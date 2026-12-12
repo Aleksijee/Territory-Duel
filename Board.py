@@ -1,6 +1,6 @@
 from enum import Enum
 import random
-import pygame 
+import pygame
 from Cell import Cell
 from Player import Player
 
@@ -50,12 +50,12 @@ class Board():
 
     def legalMoves(self, player: Player):
 
-        hashOfCells = {} #za sad ne treba
+        hashOfCells = {} #z a sad ne treba
         listOfColors = []
         for i in range(self.size):
             for j in range(self.size):
                 if(player.id == self.board[i][j].state):
-          
+
                     left = j-1
                     right = j+1
                     up = i+1
@@ -69,7 +69,7 @@ class Board():
                         self.checkCell(up, j, player.id, hashOfCells, listOfColors)
                     if(down >= 0):
                         self.checkCell(down, j, player.id, hashOfCells, listOfColors)
-        
+
         return listOfColors
 
 
@@ -77,15 +77,13 @@ class Board():
 
         if(self.board[i][j].getState() != playerId):
             color = self.board[i][j].getColor()
-            if(color in hashOfCells): 
+            if(color in hashOfCells):
                 hashOfCells[color].append([i,j])
             else:
                 listOfColors.append(color)
                 hashOfCells[color] = [[i,j]]
 
 
-    def changeCellColors(i, j, ):
-        
-        pass
+   # def changeCellColors(self, i, j,color ):
 
-
+    #    pass
