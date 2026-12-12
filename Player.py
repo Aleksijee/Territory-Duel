@@ -1,34 +1,48 @@
 #from Action_interface import Action_interface
 
-class Player():
-
-    def __init__(self, size, playerId,cell):
+class Player:
+    #Dodao sam pocetni grid i cell
+    def __init__(self, size, playerId,cell,grid):
 
         print(playerId)
         self.id = playerId
         self.numberOfOccupiedCells = 1
-        self.occupiedCells = []
-        self.binaryMatrixSize = size
-        self.occupiedCells[0]=cell
-        # for i in range(size):
-        #     row = []
-        #     for j in range(size):
-        #         row.append(size)
-
-        #     self.occupiedCells.append(row)
+        self.occupiedCells =  [cell]
+        self.grid=grid
+        self.size=size
+# self.binaryMatrixSize = size
+        start_i, start_j = cell
+        self.color=self.grid.board[start_i][start_j].getColor()
 
 
-        # for i in range(size):
-        #     for j in range(size):
-        #         self.occupiedCells[i][j] = 0
+    #OVde proveravamo sve komsije i rekruzivno idemo kroz grid
+    def checkColor(self,i,j,color):
+         left = j-1
+         right = j+1
+         up = i+1
+         down = i-1
+         self.grid.board[i][j].setState(self.id)
+         if (i, j) not in self.occupiedCells:
+                 self.occupiedCells.append((i, j))
+
+         if(left >= 0 and color==self.grid.board[i][left].color and self.grid.board[i][left].state!=self.id):
+             self.checkColor(i, left, color)
+         if(right < self.size and color==self.grid.board[i][right].color and self.grid.board[i][right].state!=self.id):
+             self.checkColor(i, right, color)
+         if(up < self.size and color==self.grid.board[up][j].color and self.grid.board[up][j].state!=self.id):
+             self.checkColor(up,j, color)
+         if(down >= 0 and color==self.grid.board[down][j].color and self.grid.board[down][j].state!=self.id):
+             self.checkColor(down,j, color)
+        #sada ovde trebamo nekako da zavrismo rekurziju tako sto cemo da ih gurnemo u occupied cells i da ih preoboijimo
 
 
 
 
-    def checkIfColoringisFinished(self,)
-    def play(self):
+    def play(self,color):
 
-        #da se izabere
-        #da promeno board i sta god
 
-        pass
+        for i,j in list(self.occupiedCells):
+             self.checkColor(i,j, color)
+
+        for i, j in self.occupiedCells:
+             self.grid.board[i][j].setColor(self.color)
