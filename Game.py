@@ -9,9 +9,9 @@ class Game():
 
         self.board = Board(size, numberOfColors)
 
-        self.player1 = Player(size, PlayerEnum.P1.value)
+        self.player1 = Player(size, PlayerEnum.P1.value,(0,0),self.board)
         if(playerType == 'human'):
-            self.player2 = Player(size, PlayerEnum.P2.value)
+            self.player2 = Player(size, PlayerEnum.P2.value,(size-1,size-1),self.board)
         elif (playerType == 'robot'):
             self.player2 = Bot(size, colorNekako, PlayerEnum.P2.value)
         else:
@@ -26,16 +26,16 @@ class Game():
 
 
     def startGame(self):
-        
+
         runBoard(self.board, self.playerList)
         # while(true):
-            
+
         #     allowedColorChoices, hashOfCells = self.board.legalMoves(self.playerList[0])
 
         #     #play mora uradis ovo nisi
         #     self.playerList[0].play()
         #     self.playerList.reverse()
-            
+
         #     #player naredni nema vazeci potez vise zato je izgubio
         #     if(len(listOfColors) == 0):
         #         print(f"Player {self.playerList[1].id} has won!")
@@ -45,11 +45,3 @@ class Game():
         #     if(self.playerList[0].numberOfOccupiedCells == 0):
         #         print(f"Player {self.playerList[1].id} has won!")
         #         break
-            
-
-
-
-            
-
-
-        
