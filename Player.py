@@ -16,14 +16,18 @@ class Player:
 
 
     #OVde proveravamo sve komsije i rekruzivno idemo kroz grid
-    def checkColor(self,i,j,color):
+    def checkColor(self,i,j,color, op=None):
          left = j-1
          right = j+1
          up = i+1
          down = i-1
+         prevState = self.grid.board[i][j].getState()
          self.grid.board[i][j].setState(self.id)
          if (i, j) not in self.occupiedCells:
                  self.occupiedCells.append((i, j))
+
+         if op is not None and prevState == op.id and (i,j) in op.occupiedCells:
+              op.occupiedCells.remove((i, j))
 
          if(left >= 0 and color==self.grid.board[i][left].color and self.grid.board[i][left].state!=self.id):
              self.checkColor(i, left, color)
@@ -38,11 +42,13 @@ class Player:
 
 
 
-    def play(self,color):
+    def play(self,color, op=None):
 
+        self.color = color
 
         for i,j in list(self.occupiedCells):
-             self.checkColor(i,j, color)
+             self.checkColor(i,j, color, op)
 
         for i, j in self.occupiedCells:
              self.grid.board[i][j].setColor(self.color)
+        self.numberOfOccupiedCells = len(self.occupiedCells)

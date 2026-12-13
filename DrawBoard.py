@@ -3,6 +3,8 @@ from Board import Board
 from Colors import Colors, COLOR_MAP
 from Player import Player
 from Board import PlayerEnum
+from Bot import Bot
+from DrawWinner import runWinner
 import os
 
 
@@ -73,18 +75,20 @@ def runBoard(board, playerList):
     pygame.init()
     screen = pygame.display.set_mode((screenSizeX, screenSizeY))
     running = True
+    winner = None
     legalRects = []
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+              if not isinstance(playerList[0], Bot):
                 for rect, c in legalRects:
                     if rect.collidepoint(event.pos):
-                        playerList[0].play(c)
-                        playerList.reverse()
-                        print(f'Igra player {playerList[0].id}')
-                        print(c)
+                            playerList[0].play(c, playerList[1])
+                            playerList.reverse()
+                            print(f'Igra player {playerList[0].id}')
+                            print(c)
 
         screen.fill((255, 255, 255))
 
@@ -94,13 +98,30 @@ def runBoard(board, playerList):
         allowedColorChoices = board.legalMoves(playerList[0])
 
         #player naredni nema vazeci potez vise zato je izgubio
-        if(len(allowedColorChoices) == 0):
-            print(f"Player {playerList[1].id} has won!")
+        if isinstance(playerList[0], Bot) and len(allowedColorChoices) > 0:
+            botMove = playerList[0].chooseMove(board)
+            if botMove is not None:
+                playerList[0].play(botMove, playerList[1])
+                playerList.reverse()
+                allowedColorChoices = board.legalMoves(playerList[0])
+
+        if len(allowedColorChoices) == 0:
+            if playerList[0].numberOfOccupiedCells > playerList[1].numberOfOccupiedCells:
+                winner = playerList[0].id
+                print(f"Player {playerList[0].id} has won!")
+            elif playerList[1].numberOfOccupiedCells > playerList[0].numberOfOccupiedCells:
+                winner = playerList[1].id
+                print(f"Player {playerList[1].id} has won!")
+            else:
+                print("Draw!")
+            running = False
             break
 
         # #player naredni nema vise zauzetih polja jer ga drugi player pojeo
         if(playerList[0].numberOfOccupiedCells == 0):
-            print(f"Player {playerList[1].id} has won!")
+            winner = playerList[1].id
+            print(f"Player {winner} has won!")
+            running = False
             break
 
 
@@ -110,3 +131,5 @@ def runBoard(board, playerList):
         pass
 
     pygame.quit()
+    if winner is not None:
+        runWinner(winner)
