@@ -39,13 +39,10 @@ def drawCell(screen, cellSize, position, color, state):
 
 
 
-
-
 def drawListOfColors(screen, statingPosition, allLColors, legalColors):
     gap = 6
     boxSize = 40
     legalRects = []
-
     for idx, c in enumerate(allLColors):
         x = statingPosition[0] + idx * (boxSize + gap)
         y = statingPosition[1]
@@ -61,6 +58,17 @@ def drawListOfColors(screen, statingPosition, allLColors, legalColors):
 
     return legalRects
 
+def DrawSaveButton(screen):
+    buttonRect = pygame.Rect(520, 660, 100, 40)
+    pygame.draw.rect(screen, (180, 180, 180), buttonRect)
+    pygame.draw.rect(screen, (0, 0, 0), buttonRect, 2)
+
+    font = pygame.font.SysFont("Arial", 20, bold=True)
+    text = font.render("SAVE", True, (0, 0, 0))
+    screen.blit(text, text.get_rect(center=buttonRect.center))
+
+    return buttonRect
+
 
 canvasSize = 640
 screenSizeX = 640
@@ -69,7 +77,7 @@ startPosition = (0, 0)
 screen = None
 
 
-def runBoard(board, playerList):
+def runBoard(game, board, playerList):
     global screen
 
     pygame.init()
@@ -82,13 +90,16 @@ def runBoard(board, playerList):
             if event.type == pygame.QUIT:
                 running = False
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-              if not isinstance(playerList[0], Bot):
-                for rect, c in legalRects:
-                    if rect.collidepoint(event.pos):
-                            playerList[0].play(c, playerList[1])
-                            playerList.reverse()
-                            print(f'Igra player {playerList[0].id}')
-                            print(c)
+                if saveRect and saveRect.collidepoint(event.pos):
+                    game.SaveGame(playerList[0].id)
+                
+                elif not isinstance(playerList[0], Bot):
+                  for rect, c in legalRects:
+                      if rect.collidepoint(event.pos):
+                              playerList[0].play(c, playerList[1])
+                              playerList.reverse()
+                              print(f'Igra player {playerList[0].id}')
+                              print(c)
 
         screen.fill((255, 255, 255))
 
@@ -126,6 +137,7 @@ def runBoard(board, playerList):
 
 
         legalRects = drawListOfColors(screen, (10, 660), board.colorsForBoard, allowedColorChoices)
+        saveRect = DrawSaveButton(screen)
         pygame.display.flip()
 
         pass

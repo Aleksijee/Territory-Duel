@@ -84,6 +84,14 @@ class Board():
                 hashOfCells[color] = [[i,j]]
 
 
-   # def changeCellColors(self, i, j,color ):
 
-    #    pass
+
+
+    def loadSavedBoard(self, savedBoard):
+
+        for i in range(self.size):
+            for j in range(self.size):
+                self.board[i][j].setColor( savedBoard[i][j][0])
+                self.board[i][j].setState(savedBoard[i][j][1])
+
+        

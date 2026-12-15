@@ -2,7 +2,7 @@ import pygame
 import DrawMenu
 import DrawBoard
 from Game import Game
-
+from loadGame import loadGame
 
 pygame.init()
 
@@ -36,6 +36,11 @@ if playClicked:
     print("Number of colors:", DrawMenu.numberOfColors)
     print("Player type:", DrawMenu.playerType)
     print("Starting player:", DrawMenu.startingPlayer)
-    game = Game(DrawMenu.boardSize, DrawMenu.numberOfColors, DrawMenu.playerType, DrawMenu.startingPlayer)
-    game.startGame()
+    print("OVO JE SAVED", DrawMenu.savedFile)
+    if(DrawMenu.savedFile is not None):
+        game = loadGame(DrawMenu.savedFile)
+        game.startGame()
+    else:
+        game = Game(DrawMenu.boardSize, DrawMenu.numberOfColors, DrawMenu.playerType, DrawMenu.startingPlayer)
+        game.startGame()
   

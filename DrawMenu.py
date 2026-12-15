@@ -1,5 +1,6 @@
 import os
 import pygame
+import json
 
 SCREEN_WIDTH = 640
 SCREEN_HEIGHT = 640
@@ -8,6 +9,7 @@ boardSize = 10
 numberOfColors = 6
 playerType = "human"
 startingPlayer = 1
+savedFile = None
 
 font = None
 background = None
@@ -23,13 +25,13 @@ ASSETS = os.path.join(os.path.dirname(__file__), "Assets")
 humanRect = pygame.Rect(210, 124, 88, 88)
 robotRect = pygame.Rect(342, 124, 88, 88)
 playRect = pygame.Rect(170, 536, 300, 54)
+loadRect = pygame.Rect(170, 596, 300, 40)
 
 boardMinus = pygame.Rect(184, 292, 56, 48)
 boardPlus = pygame.Rect(400, 292, 56, 48)
 
 colorsMinus = pygame.Rect(184, 412, 56, 48)
 colorsPlus = pygame.Rect(400, 412, 56, 48)
-
 
 def initMenu():
     global font
@@ -66,6 +68,8 @@ def initMenu():
         pygame.image.load(os.path.join(ASSETS, "spr_PlayNotSelected.png")).convert_alpha(),
         (playRect.width, playRect.height),
     )
+ 
+
 
 
 def drawText(screen, text, textFont, position, color=(0, 0, 0)):
@@ -91,12 +95,13 @@ def drawMenu(screen, mousePosition):
     drawText(screen, "-", font, colorsMinus.center)
     drawText(screen, numberOfColors, font, (320, 436))
     drawText(screen, "+", font, colorsPlus.center)
+    drawText(screen, "LOAD", font, loadRect.center)
 
     screen.blit(playSelected if playRect.collidepoint(mousePosition) else playNotSelected, playRect)
 
 
 def handleClick(position):
-    global boardSize, numberOfColors, playerType
+    global boardSize, numberOfColors, playerType, savedFile
 
     if humanRect.collidepoint(position):
         playerType = "human"
@@ -116,5 +121,13 @@ def handleClick(position):
             numberOfColors += 1
     elif playRect.collidepoint(position):
         return True
+    elif loadRect.collidepoint(position):
+        with open("save.json", "r", encoding="utf-8") as file:
+            savedFile = json.load(file)
 
+        print(savedFile)
+        print(type(savedFile))
+        print("LOAD")
+        return True
+        
     return False

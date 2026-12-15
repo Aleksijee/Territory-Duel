@@ -2,6 +2,6 @@ from abc import ABC, abstractmethod
 
 class Action_interface(ABC):
 
-    @abstractmethod
-    def pay(self):  
-        pass
+    # @abstractmethod
+    # def play(self):  
+    #     pass
